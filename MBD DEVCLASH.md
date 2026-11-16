@@ -5,7 +5,7 @@
 > **SGBD:** PostgreSQL (compatível com hospedagem no Supabase)  
 > **Referência da implementação:** [`devclash/backend/schema.sql`](devclash/backend/schema.sql)  
 > **Carga inicial:** [`devclash/backend/seed.sql`](devclash/backend/seed.sql)  
-> **Data da revisão:** 15/11/2026
+
 
 ## 1. Objetivo
 
