@@ -1,6 +1,6 @@
 # Passos 1 a 3 — Contexto, minimundo e requisitos
 
-Marco M1. Projeto DevClash, equipe DevClash.
+Marco M1. Projeto DevClash, Grupo 14.
 
 ## 1. Introdução e contexto
 
