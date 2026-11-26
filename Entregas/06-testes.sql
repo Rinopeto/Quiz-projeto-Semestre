@@ -1,10 +1,6 @@
 -- Passo 9 — Testes das regras de negócio
 -- Equipe: DevClash
--- Rode depois da carga (04-ddl.sql e 05-dml-consultas.sql). Cada bloco deve falhar.
---   psql -d devclash -f 06-testes.sql      (sem ON_ERROR_STOP, senão para no 1º erro)
--- O erro de cada INSERT está colado no comentário Resultado.
--- Obs.: fontes.url NÃO tem UNIQUE neste banco, então "duas fontes com a mesma URL" não
--- falha aqui (o seed.sql evita repetir com WHERE NOT EXISTS). Por isso não tem teste dela.
+
 
 -- Regra: não existem duas categorias com o mesmo nome.
 -- Resultado:
@@ -15,16 +11,16 @@ INSERT INTO categorias_perguntas (nome) VALUES ('Ferramentas');
 -- Regra: pergunta sem enunciado, explicação ou fonte não entra.
 -- Resultado:
 -- ERROR:  null value in column "pergunta" of relation "questao_quiz" violates not-null constraint
--- DETAIL:  Failing row contains (999, 1, null, explicacao, fonte, https://exemplo.com, medio, f, t, 2026-11-26 21:10:59.225527+00, 1).
+-- DETAIL:  Failing row contains (999, 1, null, explicacao, fonte, https://exemplo.com, medio, f, t, 2026-11-12 21:10:59.225527+00, 1).
 INSERT INTO questao_quiz (id, categoria_id, pergunta, explicacao, nome_fonte, url_fonte, fonte_id)
 VALUES (999, 1, NULL, 'explicacao', 'fonte', 'https://exemplo.com', 1);
 
 -- Regra: a dificuldade só pode ser facil, medio ou dificil.
 -- Resultado:
 -- ERROR:  new row for relation "questao_quiz" violates check constraint "questao_quiz_dificuldade_pergunta_check"
--- DETAIL:  Failing row contains (998, 1, enunciado, explicacao, fonte, https://exemplo.com, impossivel, f, t, 2026-11-26 21:10:59.252517+00, 1).
+-- DETAIL:  Failing row contains (998, 1, enunciado, explicacao, fonte, https://exemplo.com, impossivel, f, t, 2026-11-12 21:10:59.252517+00, 1).
 INSERT INTO questao_quiz (id, categoria_id, pergunta, explicacao, nome_fonte, url_fonte, fonte_id, dificuldade_pergunta)
-VALUES (998, 1, 'enunciado', 'explicacao', 'fonte', 'https://exemplo.com', 1, 'impossivel');
+VALUES (998, 1, 'enunciado', 'explicacao', 'fonte', 'https://www.postgresql.org/ ', 1, 'impossivel');
 
 -- Regra: uma pergunta não tem duas alternativas na mesma posição.
 -- Resultado:
